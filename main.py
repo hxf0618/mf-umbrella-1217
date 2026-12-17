@@ -1,14 +1,25 @@
-"""Write the one-line entry to /output/entry.txt."""
+"""Write the umbrella's one-line excuse to /output/entry.txt.
+
+Format confirmed from the kit rules: one funny line, at most 280
+characters. The joke is told in the umbrella's own voice: it did not
+get lost, it quit after years of being misused as everything except
+an umbrella.
+"""
+
 import os
 
-# Revision: bureaucratic 'filed for transfer' lands harder than 'resigned'.
-LINE = 'I did not vanish - I accepted a permanent post in a taxi after you used me as a sword, a cane, and once, salad tongs; even my ribs filed for transfer.'
+# Revision: bureaucratic "filed for transfer" is funnier than "asked".
+LINE = (
+    "I didn't disappear - I took a permanent post in a taxi after years "
+    "as your sword, cane and emergency salad tongs; even my ribs filed "
+    "for transfer."
+)
 
 
-def main():
+def main() -> None:
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+        handle.write(LINE + "\n")
 
 
 if __name__ == "__main__":
